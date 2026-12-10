@@ -25,6 +25,7 @@ use pocketmine\network\mcpe\protocol\RequestChunkRadiusPacket;
 use pocketmine\network\mcpe\protocol\ResourcePackClientResponsePacket;
 use pocketmine\network\mcpe\protocol\ServerboundPacket;
 use pocketmine\network\mcpe\protocol\SetLocalPlayerAsInitializedPacket;
+use pocketmine\network\mcpe\protocol\types\ResourcePackClientResponseStatus;
 use pocketmine\network\mcpe\StandardEntityEventBroadcaster;
 use pocketmine\network\mcpe\StandardPacketBroadcaster;
 use pocketmine\player\PlayerInfo;
@@ -118,7 +119,7 @@ final class GolemSession extends NetworkSession
 
         match (true) {
             $handler instanceof ResourcePacksPacketHandler => $this->queue(
-                ResourcePackClientResponsePacket::create(ResourcePackClientResponsePacket::STATUS_COMPLETED, []),
+                ResourcePackClientResponsePacket::create(ResourcePackClientResponseStatus::COMPLETED, []),
             ),
             $handler instanceof PreSpawnPacketHandler => $this->queue(
                 RequestChunkRadiusPacket::create(self::VIEW_DISTANCE, self::VIEW_DISTANCE),
